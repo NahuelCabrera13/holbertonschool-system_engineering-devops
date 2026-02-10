@@ -1,0 +1,132 @@
+# Simple Web Stack Infrastructure for www.foobar.com
+
+## User request flow (from the user to the server)
+
+1. A user opens a web browser and types `www.foobar.com`.
+2. The browser sends a DNS query to resolve the domain name.
+3. DNS returns the IP address `8.8.8.8` associated with `www.foobar.com`.
+4. The browser sends an HTTP request to the server at IP `8.8.8.8`.
+5. The web server (Nginx) receives the request.
+6. Nginx serves static content directly or forwards dynamic requests to the application server.
+7. The application server executes the application logic.
+8. The application server queries the database if data is required.
+9. The database (MySQL) returns the requested data.
+10. The application server sends the response back to Nginx.
+11. Nginx sends the final HTTP response to the user.
+
+---
+
+## Infrastructure components
+
+### Domain name
+- **Domain:** `foobar.com`
+- **Record:** `www.foobar.com`
+- **IP address:** `8.8.8.8`
+
+The domain name allows users to access the website using a human-readable name instead of an IP address.
+
+---
+
+### Server
+A **server** is a computer that provides services to other computers over a network.  
+In this infrastructure, a single server hosts all components of the web stack.
+
+---
+
+### DNS record type
+The `www` record in `www.foobar.com` is an **A record**, which maps the domain name to an IPv4 address.
+
+---
+
+### Web server (Nginx)
+The **web server**:
+- Listens for incoming HTTP requests.
+- Serves static files such as HTML, CSS, and images.
+- Forwards dynamic requests to the application server.
+
+---
+
+### Application server
+The **application server**:
+- Executes the application’s business logic.
+- Processes user requests.
+- Communicates with the database when needed.
+
+---
+
+### Application files
+The **application files** contain:
+- The website’s source code.
+- Configuration files.
+- Templates and scripts required to run the application.
+
+---
+
+### Database (MySQL)
+The **database**:
+- Stores persistent application data.
+- Handles read and write operations.
+- Ensures data consistency and reliability.
+
+---
+
+### Communication protocol
+The server communicates with the user’s computer using the **HTTP protocol** over **TCP/IP**.
+
+---
+
+## ASCII whiteboard diagram
+
+User Browser
+|
+| HTTP request
+v
+Internet
+|
+v
++---------------------------+
+| Server |
+| IP: 8.8.8.8 |
+| |
+| ┌─────────────┐ |
+| │ Nginx │ |
+| │ Web Server │ |
+| └──────┬──────┘ |
+| | |
+| ┌──────▼──────┐ |
+| │ Application │ |
+| │ Server │ |
+| └──────┬──────┘ |
+| | |
+| ┌──────▼──────┐ |
+| │ MySQL │ |
+| │ Database │ |
+| └─────────────┘ |
++---------------------------+
+
+
+---
+
+## Issues with this infrastructure
+
+### Single Point of Failure (SPOF)
+- There is only one server.
+- If the server fails, the entire website becomes unavailable.
+
+---
+
+### Downtime during maintenance
+- Restarting the web server or deploying new code causes downtime.
+- Users cannot access the website during maintenance.
+
+---
+
+### Scalability limitations
+- The server cannot handle high traffic loads.
+- Resources such as CPU and memory are limited.
+- The infrastructure cannot scale horizontally.
+
+---
+
+## Conclusion
+This simple web stack is easy to deploy and manage, but it lacks redundancy, scalability, and fault tolerance. It is suitable for learning purposes or low-traffic applications.
